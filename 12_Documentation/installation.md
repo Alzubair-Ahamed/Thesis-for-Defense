@@ -44,6 +44,11 @@ Before acquiring raw DICOM mammography datasets (such as VinDr-Mammo, INbreast, 
 
 ---
 
-## 4. Phase-2 Model Runtime (`environment/model/` — Pending `STEP-023`)
-- **Status:** `Deferred until STEP-023 (blocked by G08 and STEP-022 / UD13)`
-- Do **not** install or pin unapproved deep-learning frameworks in `environment/data/`.
+## 4. Phase-2 Model Runtime (`environment/model/` — `STEP-023` Cloud NVIDIA GPU)
+- **Approved Compute Strategy (`UD14` Phase-2):** Private/access-controlled Cloud NVIDIA GPU (e.g., Google Colab Pro / private Kaggle / private cloud VM) running `PyTorch + torchvision + timm` (`DEC0013`).
+- **`UD06` Data Custody Rule:** Keep `REL0001`/`REL0002` (`CC BY` Batch A) strictly on private authenticated cloud storage (never public Kaggle Datasets or public cloud buckets). Never place restricted Batch B cohorts (`VinDr-Mammo`, `INbreast`, `EMBED`) onto unauthorized or public hosts.
+- **Setup & Lock Capture Command (run on the target Cloud NVIDIA GPU host):**
+  ```bash
+  python 13_Automation/setup_and_verify_model_env.py --install --capture-lock --require-cuda
+  ```
+- This command installs [environment/model/requirements.in](../environment/model/requirements.in), runs synthetic-only `(2, 3, 512, 512)` forward/backward + Grad-CAM/LayerCAM hook smoke checks across all `8` approved architectures (`MC0001–MC0008`), verifies Tier-3 checkpoint write/read parity, confirms `environment/data/` stays untouched, and captures exact observed `environment/model/requirements.txt`, `versions.md`, and `verification.md` back to Git.

@@ -1,0 +1,151 @@
+# ==============================================================================
+# Architecture-to-XAI Target Convolutional Layer Map (STEP-022 / XAIP0001 Binding)
+# Governing Protocol: 04_Labels_XAI_Governance/xai_protocols/XAIP0001.md (v1.0.0)
+# Candidate Roster: 06_Models/candidates.csv (MC0001-MC0009)
+# Status: Ratified under DEC0013 / UD13 (2026-11-28; binds XAIP0001 pending G09/G11 freeze)
+# ==============================================================================
+
+schema_version: "1.0.0"
+xai_protocol_id: XAIP0001
+input_release_resolution: [512, 512]
+target_logit_convention: pre_sigmoid_malignant_logit_z_mal
+upsampling_mode: bilinear_align_corners_false
+
+architectures:
+  MC0001:
+    architecture: VGG16
+    library: torchvision
+    class_name: vgg16
+    weights_enum: VGG16_Weights.IMAGENET1K_V1
+    gradcam_family_methods: [Grad-CAM, Grad-CAM++, Score-CAM]
+    primary_target_layer: "features.28"          # Final Conv2d(512, 512) pre-ReLU/pre-MaxPool (32x32 at 512px)
+    post_pool_alternative_note: "features.30 is MaxPool2d (16x16); features.28 preferred for higher spatial precision; verify non-inplace ReLU hooks at STEP-023"
+    expected_grid_512: [32, 32]
+    layercam_fusion_layers:
+      - module: "features.21"                    # Block 4 final conv pre-pool (64x64 at 512px)
+        expected_grid_512: [64, 64]
+      - module: "features.28"
+        expected_grid_512: [32, 32]
+    reshape_transform: none
+
+  MC0002:
+    architecture: ResNet50
+    library: torchvision
+    class_name: resnet50
+    weights_enum: ResNet50_Weights.IMAGENET1K_V2
+    gradcam_family_methods: [Grad-CAM, Grad-CAM++, Score-CAM]
+    primary_target_layer: "layer4.2"             # layer4[-1] Bottleneck output (16x16 at 512px)
+    expected_grid_512: [16, 16]
+    layercam_fusion_layers:
+      - module: "layer3.5"                       # layer3[-1] stride-16 stage (32x32 at 512px)
+        expected_grid_512: [32, 32]
+      - module: "layer4.2"
+        expected_grid_512: [16, 16]
+    reshape_transform: none
+
+  MC0003:
+    architecture: DenseNet121
+    library: torchvision
+    class_name: densenet121
+    weights_enum: DenseNet121_Weights.IMAGENET1K_V1
+    gradcam_family_methods: [Grad-CAM, Grad-CAM++, Score-CAM]
+    primary_target_layer: "features.norm5"       # BatchNorm2d post-denseblock4 (16x16 at 512px)
+    expected_grid_512: [16, 16]
+    layercam_fusion_layers:
+      - module: "features.denseblock3"           # Pre-transition3 stride-16 stage (32x32 at 512px)
+        expected_grid_512: [32, 32]
+      - module: "features.norm5"
+        expected_grid_512: [16, 16]
+    reshape_transform: none
+
+  MC0004:
+    architecture: EfficientNetB0
+    library: torchvision
+    class_name: efficientnet_b0
+    weights_enum: EfficientNet_B0_Weights.IMAGENET1K_V1
+    gradcam_family_methods: [Grad-CAM, Grad-CAM++, Score-CAM]
+    primary_target_layer: "features.8"           # Final 1x1 Conv2dNormActivation head (16x16 at 512px)
+    expected_grid_512: [16, 16]
+    layercam_fusion_layers:
+      - module: "features.5"                     # Stride-16 MBConv stage (32x32 at 512px)
+        expected_grid_512: [32, 32]
+      - module: "features.8"
+        expected_grid_512: [16, 16]
+    reshape_transform: none
+
+  MC0005:
+    architecture: InceptionV3
+    library: torchvision
+    class_name: inception_v3
+    weights_enum: Inception_V3_Weights.IMAGENET1K_V1
+    aux_logits_policy: false                     # Set aux_logits=False (or discard AuxLogits) so single logit z_mal is returned
+    gradcam_family_methods: [Grad-CAM, Grad-CAM++, Score-CAM]
+    primary_target_layer: "Mixed_7c"             # Final Inception-E block (14x14 at 512px due to valid convs; 8x8 at 299px)
+    expected_grid_512: [14, 14]
+    layercam_fusion_layers:
+      - module: "Mixed_6e"                       # Final stride-16 Inception-C block (~30x30 at 512px)
+        expected_grid_512: [30, 30]
+      - module: "Mixed_7c"
+        expected_grid_512: [14, 14]
+    reshape_transform: none
+
+  MC0006:
+    architecture: MobileNetV2
+    library: torchvision
+    class_name: mobilenet_v2
+    weights_enum: MobileNet_V2_Weights.IMAGENET1K_V2
+    gradcam_family_methods: [Grad-CAM, Grad-CAM++, Score-CAM]
+    primary_target_layer: "features.18"          # Final 1x1 Conv2dNormActivation head (16x16 at 512px)
+    expected_grid_512: [16, 16]
+    layercam_fusion_layers:
+      - module: "features.13"                    # Stride-16 inverted residual stage (32x32 at 512px)
+        expected_grid_512: [32, 32]
+      - module: "features.18"
+        expected_grid_512: [16, 16]
+    reshape_transform: none
+
+  MC0007:
+    architecture: Xception
+    library: timm
+    class_name: legacy_xception
+    weights_enum: legacy_xception.tf_in1k
+    gradcam_family_methods: [Grad-CAM, Grad-CAM++, Score-CAM]
+    primary_target_layer: "act4"                 # Post-ReLU activation of final conv4 block (16x16 at 512px)
+    expected_grid_512: [16, 16]
+    layercam_fusion_layers:
+      - module: "block11"                      # Middle-flow stride-16 residual block (32x32 at 512px)
+        expected_grid_512: [32, 32]
+      - module: "act4"
+        expected_grid_512: [16, 16]
+    reshape_transform: none
+
+  MC0008:
+    architecture: ConvNeXt-Tiny
+    library: torchvision
+    class_name: convnext_tiny
+    weights_enum: ConvNeXt_Tiny_Weights.IMAGENET1K_V1
+    gradcam_family_methods: [Grad-CAM, Grad-CAM++, Score-CAM]
+    primary_target_layer: "features.7.2"         # Stage 4 final CNBlock output (B, C, H, W) in torchvision (16x16 at 512px)
+    expected_grid_512: [16, 16]
+    layercam_fusion_layers:
+      - module: "features.5.8"                   # Stage 3 final CNBlock output (32x32 at 512px)
+        expected_grid_512: [32, 32]
+      - module: "features.7.2"
+        expected_grid_512: [16, 16]
+    reshape_transform: none                      # torchvision ConvNeXt CNBlock outputs NCHW; verify shape assertion in STEP-023 smoke test
+
+  MC0009:
+    architecture: Swin-Tiny
+    library: torchvision
+    class_name: swin_t
+    weights_enum: Swin_T_Weights.IMAGENET1K_V1
+    gradcam_family_methods: [Grad-CAM, Grad-CAM++, Score-CAM]
+    primary_target_layer: "features.7.1.norm1"   # Final SwinTransformerBlock norm1 before Permute/pool (16x16 at 512px)
+    expected_grid_512: [16, 16]
+    layercam_fusion_layers:
+      - module: "features.5.5.norm1"             # Stage 3 final block norm1 (32x32 at 512px)
+        expected_grid_512: [32, 32]
+      - module: "features.7.1.norm1"
+        expected_grid_512: [16, 16]
+    reshape_transform: "bhwc_to_bchw_permute_0_3_1_2"
+    notes: "torchvision SwinTransformerBlock outputs (B, H, W, C); reshape_transform permutes (0, 3, 1, 2) without hardcoded 7x7 reshape"

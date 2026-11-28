@@ -1,7 +1,7 @@
 # Research Project Management Dashboard
 
 - **Document:** `01_Project_Management/dashboard.md`
-- **Last Updated:** `2026-11-28` (**`G08 PASS` Ratified & `S09` COMPLETED (`REL0001` + `REL0002` Frozen)**; `G01–G08 PASS`, Starting **`S10 / STEP-022`**)
+- **Last Updated:** `2026-11-28` (**`STEP-022` COMPLETED (`DEC0013` / `UD13` Approved: `8`-Model Roster + `ResNet50` Primary Baseline + `PyTorch`)**; `G01–G08 PASS`, Starting **`S10 / STEP-023`**)
 - **Approved Title:** *Explainable Deep Learning-Based Early Breast Cancer Detection Using Mammogram Images* (`RF01`)
 - **Researchers:** Alzubair Ahamed (`232-15-591`) & Md Riyadul Hasan (`232-15-486`)
 - **Supervisors:** Israt Jahan (Supervisor) & Ms Faiza Feroz (Co-Supervisor)
@@ -22,7 +22,7 @@
 | **S07** | `STEP-014–015` | FFDM/ROI paradigm (`UD07`), label/ROI-mask rules (`UD08–09`) & prospective XAI (`XAIP0001`) | `G05` | **COMPLETED (`G05 PASS`, `2026-11-28` — `DEC0007–0009`, `DEC0016–0018`, `T09 v1.0.0` & `XAIP0001` Ratified)** |
 | **S08** | `STEP-016–018` | Pilot & full-dataset label/ROI-mask verification and `LBL####` freeze | `G06` | **COMPLETED (`G06 PASS`, `2026-11-28` — `LBL0001–LBL0005` Frozen `v1.0.0`, `7,437` Audited, `1,121` Verified Masks)** |
 | **S09** | `STEP-019–021` | Preprocessing design, connected-component patient split & `REL####` release | `G07`, `G08` | **COMPLETED (`G07–G08 PASS`, `2026-11-28` — `REL0001` & `REL0002` Frozen `5,709` Scans / `1,121` Masks)** |
-| **S10** | `STEP-022–026` | Transfer learning CNN roster (`UD13`), Phase-2 `environment/model/`, `src/bc_xai/` & smoke/recovery | `G09` | **IN PROGRESS (`STEP-022` Active — `G09 NOT ASSESSED`)** |
+| **S10** | `STEP-022–026` | Transfer learning CNN roster (`UD13`), Phase-2 `environment/model/`, `src/bc_xai/` & smoke/recovery | `G09` | **IN PROGRESS (`STEP-022` Done [`DEC0013` Approved]; `STEP-023` Active — `G09 NOT ASSESSED`)** |
 | **S11** | `STEP-027–031` | Multi-architecture CNN training, controlled ablations & multi-seed runs | `G10` (per EXP) | `NOT STARTED` (`G10 NOT ASSESSED`) |
 | **S12** | `STEP-032–033` | Validation-only selection/threshold/calibration, `G11` freeze & locked test inference | `G11` | `NOT STARTED` (`G11 NOT ASSESSED`) |
 | **S13** | `STEP-034–036` | Q1 metrics, calibration, DeLong/McNemar stats, quantitative XAI & external validation | `G12` | `NOT STARTED` (`G12 NOT ASSESSED`) |
@@ -34,8 +34,8 @@
 
 ## 2. Canonical Registry Inventory (24 Master CSVs)
 
-- **Populated Registries (`13`):**
-  1. `01_Project_Management/decisions.csv` (`28` rows: `DEC0001`, `DEC0003–0005`, **`DEC0007–0012`**, **`DEC0016–0018`** Approved; `DEC0006` Batch A Approved; `DEC0014` Phase-1 Approved)
+- **Populated Registries (`14`):**
+  1. `01_Project_Management/decisions.csv` (`28` rows: `DEC0001`, `DEC0003–0005`, **`DEC0007–0013`**, **`DEC0016–0018`** Approved; `DEC0006` Batch A Approved; `DEC0014` Phase-1 Approved)
   2. `01_Project_Management/gates.csv` (`18` rows: **`G01–G08 PASS`**, `G09–G17` `NOT ASSESSED`)
   3. `01_Project_Management/risk_register.csv` (`10` risk themes `RISK0001–RISK0010`; `RISK0002–RISK0004` updated with live `STEP-013` clone & shortcut evidence)
   4. `02_Literature/papers.csv` (`1,501` rows: `42/42` curated local PDFs extracted to `T05` + `11` Stage-2 OA landmarks verified/extracted incl. `P1497–P1501` + `13` `UD04` `SEED` leads audited/quarantined + `908` Stage-1 candidates `Pending_FullText_*` + `527` Stage-1/GS exclusions)
@@ -48,8 +48,9 @@
   11. `04_Labels_XAI_Governance/label_registry.csv` (`5` **`Frozen_Immutable_v1.0.0`** releases `LBL0001–LBL0005` ratified at **`G06 PASS`**)
   12. `04_Labels_XAI_Governance/xai_protocol_registry.csv` (`1` row: `XAIP0001` **`Approved at G05 PASS`**)
   13. `05_Preprocessing/preprocessing_registry.csv` (`2` rows: **`PP0001`** & **`PP0002`**, **`Active`** `G08 PASS`, `TrainFitState` fit strictly on `train` `n = 2,614`)
-- **Header-Only Scientific Registries Awaiting Downstream Steps (`11`):**
-  - `06_Models/{candidates,model_registry}.csv`
+  14. `06_Models/candidates.csv` (`9` candidate architectures `MC0001–MC0009`: **`MC0001–MC0008` Approved** [`DEC0013` Option 1 + `MC0002 ResNet50` baseline], `MC0009` deferred)
+- **Header-Only Scientific Registries Awaiting Downstream Steps (`10`):**
+  - `06_Models/model_registry.csv`
   - `07_Experiments/experiment_registry.csv`
   - `08_Checkpoints/checkpoint_registry.csv`
   - `09_Evaluation/{evaluation_registry,xai_audit_registry,statistical_comparisons}.csv`
@@ -61,5 +62,5 @@
 ---
 
 ## 3. Immediate Next Action
-- **Active Step — `S10 / STEP-022–023` (`G09`):** `GATE0008 = PASS` ratified `2026-11-28` ([G08_assessment_2026-11-28.md](./reviews/G08_assessment_2026-11-28.md), [`REL0001`–`REL0002`](../03_Datasets/releases.csv) `Frozen`, [`PP0001`–`PP0002`](../05_Preprocessing/preprocessing_registry.csv) `Active`). Now executing **`S10` (`STEP-022` CNN roster & `UD13` / `STEP-023` Environment & Compute Lock -> `G09`)**.
+- **Active Step — `S10 / STEP-023` (`G09`):** `STEP-022` closed `2026-11-28` ([DEC0013.md](./decision_log/DEC0013.md), [candidates.csv](../06_Models/candidates.csv), [baseline_plan.md](../06_Models/baseline_plan.md), [target_layer_map.yaml](../04_Labels_XAI_Governance/xai_protocols/target_layer_map.yaml)). `UD14` Phase-2 Cloud NVIDIA GPU target selected; run [`setup_and_verify_model_env.py`](../13_Automation/setup_and_verify_model_env.py) on the Cloud NVIDIA GPU host to capture observed `environment/model/{requirements.txt,versions.md,verification.md}` and finalize `DEC0014` Phase-2 before `STEP-024`.
 - **Optional Batch B Queue (Parallel Non-Blocking):** Continue PhysioNet CITI (`VinDr-Mammo`) & INESC TEC (`INbreast`) DUA requests; unused `23.41 GB` partial `DS0004_CBIS_DDSM` cropped/ROI folder stays untouched outside active modeling scope.
