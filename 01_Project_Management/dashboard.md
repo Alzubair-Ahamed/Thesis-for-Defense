@@ -34,7 +34,7 @@
 
 ## 2. Canonical Registry Inventory (24 Master CSVs)
 
-- **Populated Registries (`13`):**
+- **Populated Registries (`14`):**
   1. `01_Project_Management/decisions.csv` (`28` rows: `DEC0001`, `DEC0003–0005`, **`DEC0007–0012`**, **`DEC0016–0018`** Approved; `DEC0006` Batch A Approved; `DEC0014` Phase-1 Approved)
   2. `01_Project_Management/gates.csv` (`18` rows: **`G01–G08 PASS`**, `G09–G17` `NOT ASSESSED`)
   3. `01_Project_Management/risk_register.csv` (`10` risk themes `RISK0001–RISK0010`; `RISK0002–RISK0004` updated with live `STEP-013` clone & shortcut evidence)
@@ -48,8 +48,9 @@
   11. `04_Labels_XAI_Governance/label_registry.csv` (`5` **`Frozen_Immutable_v1.0.0`** releases `LBL0001–LBL0005` ratified at **`G06 PASS`**)
   12. `04_Labels_XAI_Governance/xai_protocol_registry.csv` (`1` row: `XAIP0001` **`Approved at G05 PASS`**)
   13. `05_Preprocessing/preprocessing_registry.csv` (`2` rows: **`PP0001`** & **`PP0002`**, **`Active`** `G08 PASS`, `TrainFitState` fit strictly on `train` `n = 2,614`)
-- **Header-Only Scientific Registries Awaiting Downstream Steps (`11`):**
-  - `06_Models/{candidates,model_registry}.csv`
+  14. `06_Models/candidates.csv` (`9` rows: `MC0001–MC0009` **`Candidate_Pending_UD13`** covering `RF07` `7` CNNs + `ConvNeXt-Tiny` + `Swin-Tiny`)
+- **Header-Only Scientific Registries Awaiting Downstream Steps (`10`):**
+  - `06_Models/model_registry.csv`
   - `07_Experiments/experiment_registry.csv`
   - `08_Checkpoints/checkpoint_registry.csv`
   - `09_Evaluation/{evaluation_registry,xai_audit_registry,statistical_comparisons}.csv`
@@ -61,5 +62,5 @@
 ---
 
 ## 3. Immediate Next Action
-- **Active Step — `S10 / STEP-022–023` (`G09`):** `GATE0008 = PASS` ratified `2026-11-28` ([G08_assessment_2026-11-28.md](./reviews/G08_assessment_2026-11-28.md), [`REL0001`–`REL0002`](../03_Datasets/releases.csv) `Frozen`, [`PP0001`–`PP0002`](../05_Preprocessing/preprocessing_registry.csv) `Active`). Now executing **`S10` (`STEP-022` CNN roster & `UD13` / `STEP-023` Environment & Compute Lock -> `G09`)**.
+- **Active Step — `S10 / STEP-022 & STEP-023` (`G09`):** `GATE0008 = PASS` ratified `2026-11-28` (`REL0001–REL0002` `Frozen`, `PP0001–PP0002` `Active`, commit `1c9b37b`). **`STEP-022`** candidate documentation prepared ([candidates.csv](../06_Models/candidates.csv), [baseline_plan.md](../06_Models/baseline_plan.md), [target_layer_map.yaml](../04_Labels_XAI_Governance/xai_protocols/target_layer_map.yaml), [DEC0013.md](./decision_log/DEC0013.md)); awaiting Owner confirmation on **`UD13` (architecture roster & primary baseline)** and **`UD14` Phase-2 (GPU compute host + PyTorch runtime for `STEP-023`)**.
 - **Optional Batch B Queue (Parallel Non-Blocking):** Continue PhysioNet CITI (`VinDr-Mammo`) & INESC TEC (`INbreast`) DUA requests; unused `23.41 GB` partial `DS0004_CBIS_DDSM` cropped/ROI folder stays untouched outside active modeling scope.

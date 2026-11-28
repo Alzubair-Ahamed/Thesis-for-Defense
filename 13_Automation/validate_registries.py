@@ -199,6 +199,7 @@ POPULATED_SCIENTIFIC_REGISTRIES: set[str] = {
     "04_Labels_XAI_Governance/label_registry.csv",
     "04_Labels_XAI_Governance/xai_protocol_registry.csv",
     "05_Preprocessing/preprocessing_registry.csv",
+    "06_Models/candidates.csv",
 }
 
 

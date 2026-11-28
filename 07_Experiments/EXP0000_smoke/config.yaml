@@ -1,0 +1,56 @@
+# ============================================================================
+# TemplateID: T15 (T15_config.yaml) — STEP-026 Diagnostic Smoke Configuration
+# ============================================================================
+
+experiment_id: EXP0000_smoke
+research_question_id: G09_diagnostic_smoke
+purpose: diagnostic_smoke
+parent_comparison_id: none
+approval_record: Pending_UD13_UD15_Owner_Ratification
+source_commit: working_tree_pre_G09
+data:
+  release_id: REL0001
+  dataset_id: DS0003
+  label_release_id: LBL0003
+  split_id: SPLIT0001
+  preprocessing_id: PP0001
+  release_manifest_sha256: 11a439a22654b70c73933348cbcb98ed5f5bf8dca6cd7b104e4f40faed0bbe65
+  label_map_sha256: a6409b1054423b488b18b359e40d4b58a036a9eb7ad6e5758de88782f75d9f98
+  allowed_partitions:
+    - train
+    - val
+model:
+  candidate_id: MC0002
+  framework_and_version: torch==2.11.0+cu130; torchvision==0.26.0+cu130
+  architecture: ResNet50
+  pretrained_weights_tag: ResNet50_Weights.IMAGENET1K_V2
+  pretrained_weights_sha256: torchvision_IMAGENET1K_V2_11ad3fa6
+  weight_license_record: BSD-3-Clause
+  input_resolution: 512
+  transfer_learning_schedule:
+    stage1_frozen_epochs: 1
+    stage2_unfrozen_layers: all
+    stage2_unfrozen_epochs: 1
+training:
+  seed: 20261128
+  deterministic_mode: cudnn_benchmark_false
+  batch_size: 8
+  optimizer: AdamW
+  lr_stage1: 0.0003
+  lr_stage2: 0.0001
+  scheduler: CosineAnnealingLR
+  weight_decay: 0.0001
+  loss_and_imbalance_policy: pos_weight
+  precision_mode: amp
+  early_stopping_patience: 2
+  val_selection_metric: val_auroc
+  training_only_augmentations: hflip_0.5_rot10_shift5_scale0.95_1.05_brightness8pct_no_vflip
+xai_linkage:
+  xai_protocol_id: XAIP0001
+  gradcam_target_layer: layer4[-1]
+runtime:
+  environment_lock_sha256: 9d6a572536511b0f1422c9a9a5abfa7d4c7e598c0752cc457befff8185d350b5
+  hardware_record: Kaggle_2x_Tesla_T4_or_Colab_T4
+evaluation_protocol_sha256: 5034a076bca7c4b1f6ac0920cbeb0d611574957c2a0584bf00252e9c99232d76
+checkpoint_policy: 08_Checkpoints/checkpoint_policy.md
+artifact_destination: /kaggle/working/runs

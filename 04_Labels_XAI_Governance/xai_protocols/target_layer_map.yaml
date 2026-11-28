@@ -1,0 +1,108 @@
+# Architecture-to-XAI Target Layer Specification (`XAIP0001` + `UD13` Draft)
+# Status: Draft_Pending_UD13 (Locks with DEC0013 and binds into G09 / G11)
+
+xai_protocol_id: XAIP0001
+status: Draft_Pending_UD13
+created: "2026-11-28"
+input_resolution: [512, 512]
+logit_convention: pre_sigmoid_malignant_z_mal
+upsampling: bilinear_align_corners_false
+
+architectures:
+  MC0001_VGG16:
+    library: torchvision
+    constructor: vgg16
+    weights_enum: VGG16_Weights.IMAGENET1K_V1
+    primary_cam_layer: features[-2]  # Final Conv2d+ReLU (features[28]/[29]: 32x32 before pool5 at 512x512)
+    fallback_cam_layer: features[-1] # Post-MaxPool2d output (features[30]: 16x16 at 512x512)
+    layercam_highres_layer: features[21] # Stage-4 conv (64x64 at 512x512)
+    reshape_transform: null
+    expected_primary_grid_at_512: [32, 32]
+    notes: "features[-2] (ReLU after last Conv2d) preserves 32x32 pre-pool spatial resolution; features[-1] gives post-pool 16x16."
+
+  MC0002_ResNet50:
+    library: torchvision
+    constructor: resnet50
+    weights_enum: ResNet50_Weights.IMAGENET1K_V2
+    primary_cam_layer: layer4[-1]
+    layercam_highres_layer: layer3[-1]
+    reshape_transform: null
+    expected_primary_grid_at_512: [16, 16]
+    expected_layercam_grid_at_512: [32, 32]
+    notes: "Standard Bottleneck final stage before AdaptiveAvgPool2d."
+
+  MC0003_DenseNet121:
+    library: torchvision
+    constructor: densenet121
+    weights_enum: DenseNet121_Weights.IMAGENET1K_V1
+    primary_cam_layer: features.norm5
+    layercam_highres_layer: features.denseblock3
+    reshape_transform: null
+    expected_primary_grid_at_512: [16, 16]
+    expected_layercam_grid_at_512: [32, 32]
+    notes: "Clone hooked activations / avoid inplace=True conflicts during backward Grad-CAM pass."
+
+  MC0004_EfficientNetB0:
+    library: torchvision
+    constructor: efficientnet_b0
+    weights_enum: EfficientNet_B0_Weights.IMAGENET1K_V1
+    primary_cam_layer: features[-1]
+    layercam_highres_layer: features[-3]
+    reshape_transform: null
+    expected_primary_grid_at_512: [16, 16]
+    expected_layercam_grid_at_512: [32, 32]
+    notes: "features[-1] is Conv2dNormActivation (1x1 expand, 1280 ch)."
+
+  MC0005_InceptionV3:
+    library: torchvision
+    constructor: inception_v3
+    weights_enum: Inception_V3_Weights.IMAGENET1K_V1
+    primary_cam_layer: Mixed_7c
+    layercam_highres_layer: Mixed_6e
+    reshape_transform: null
+    expected_primary_grid_at_512: [14, 14]
+    expected_layercam_grid_at_512: [30, 30]
+    notes: "Set aux_logits=False (or handle InceptionOutputs during train); verify 512x512 vs 299x299 forward pass in STEP-023."
+
+  MC0006_MobileNetV2:
+    library: torchvision
+    constructor: mobilenet_v2
+    weights_enum: MobileNet_V2_Weights.IMAGENET1K_V2
+    primary_cam_layer: features[-1]
+    layercam_highres_layer: features[13]
+    reshape_transform: null
+    expected_primary_grid_at_512: [16, 16]
+    expected_layercam_grid_at_512: [32, 32]
+    notes: "Compact 3.5M param edge baseline; final Conv2dNormActivation outputs 1280 ch."
+
+  MC0007_Xception:
+    library: timm
+    constructor: legacy_xception
+    weights_enum: legacy_xception.tf_in1k
+    primary_cam_layer: act4
+    layercam_highres_layer: block12
+    reshape_transform: null
+    expected_primary_grid_at_512: [16, 16]
+    notes: "Included if Sec. 2 (7-CNN set) is ratified in UD13; weights Apache-2.0/MIT ported from Keras."
+
+  MC0008_ConvNeXt_Tiny:
+    library: torchvision
+    constructor: convnext_tiny
+    weights_enum: ConvNeXt_Tiny_Weights.IMAGENET1K_V1
+    primary_cam_layer: features[-1]
+    layercam_highres_layer: features[-3]
+    reshape_transform: null
+    expected_primary_grid_at_512: [16, 16]
+    expected_layercam_grid_at_512: [32, 32]
+    notes: "Modern 7x7 depthwise CNN baseline natively supporting 512x512 2D Grad-CAM."
+
+  MC0009_Swin_Tiny:
+    library: torchvision
+    constructor: swin_t
+    weights_enum: Swin_T_Weights.IMAGENET1K_V1
+    primary_cam_layer: features[-1][-1].norm1
+    layercam_highres_layer: features[-3][-1].norm1
+    reshape_transform: bhwc_to_bchw
+    expected_primary_grid_at_512: [16, 16]
+    expected_layercam_grid_at_512: [32, 32]
+    notes: "Torchvision Swin returns [B, H, W, C]; apply tensor.permute(0, 3, 1, 2) dynamically (no hardcoded 7x7 reshape)."

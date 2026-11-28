@@ -1,0 +1,20 @@
+# ============================================================================
+# Phase-2 Deep Learning, XAI & Statistical Runtime Lock (STEP-023)
+# Verified Primary Compute: Kaggle 2x Tesla T4 (Python 3.13.16, CUDA 13.0)
+# Verified Fallback Compute: Google Colab Tesla T4 (Python 3.13.16, CUDA 13.0)
+# Preserves Phase-1 (`environment/data/`) untouched for data/QC/split/PP replay.
+# Note: Torch/torchvision wheels on cloud GPU images follow CUDA 13.0 minor builds
+# (Kaggle: torch==2.11.0+cu130; Colab: torch==2.14.1+cu130).
+# ============================================================================
+
+# Installed / verified packages layered onto Kaggle/Colab CUDA 13.0 PyTorch runtime:
+timm==1.0.30
+captum==0.9.0
+grad-cam>=1.5.4
+statsmodels==0.15.0
+scipy==1.16.3
+scikit-learn==1.6.1
+opencv-python==4.14.0
+PyYAML>=6.0
+jsonschema>=4.20
+tabulate>=0.9

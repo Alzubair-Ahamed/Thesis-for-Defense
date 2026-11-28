@@ -44,6 +44,7 @@ Before acquiring raw DICOM mammography datasets (such as VinDr-Mammo, INbreast, 
 
 ---
 
-## 4. Phase-2 Model Runtime (`environment/model/` — Pending `STEP-023`)
-- **Status:** `Deferred until STEP-023 (blocked by G08 and STEP-022 / UD13)`
-- Do **not** install or pin unapproved deep-learning frameworks in `environment/data/`.
+## 4. Phase-2 Model, XAI & Statistical Runtime (`environment/model/`)
+- **Status:** `Verified on Kaggle 2x Tesla T4 & Colab Tesla T4 (Pending UD14 Phase-2 Ratification)`
+- **Hardware & Lockfile:** See [`environment/model/requirements.txt`](../environment/model/requirements.txt), [`versions.md`](../environment/model/versions.md), and [`verification.md`](../environment/model/verification.md).
+- **Cloud Setup Rule (`Kaggle / Colab`):** Clone this repository (`git clone https://github.com/Alzubair-Ahamed/Thesis-for-Defense.git`), layer [`environment/model/requirements.txt`](../environment/model/requirements.txt) onto the CUDA `PyTorch` runtime (`pip install -r environment/model/requirements.txt`), mount only private `REL0001`/`REL0002` storage, and keep local Phase-1 [`environment/data/`](../environment/data/requirements.txt) untouched.
