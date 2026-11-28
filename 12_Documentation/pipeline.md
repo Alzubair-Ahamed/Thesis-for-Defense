@@ -47,7 +47,17 @@ Source Portal Archive
   ```powershell
   python -m pytest tests/test_step002_smoke.py -v
   ```
-- **Canonical Registry & Template Validator (to be added in `STEP-003`):**
+- **Canonical Registry & Template Validator:**
   ```powershell
   python 13_Automation/validate_registries.py
   ```
+- **Model Training, Diagnostic Smoke & Validation CLI (`STEP-025–031`):**
+  ```powershell
+  python 13_Automation/run_experiment.py --config <EXP####/config.yaml> --mode diagnostic-smoke|train --release-dir <REL0001|REL0002> --output-dir <runs_dir>
+  ```
+- **Implemented `src/bc_xai/` Pipeline Modules (`STEP-012–025`):**
+  - `src/bc_xai/config_schema.py`: Strict `T15` YAML null, SHA-256, target-layer, and partition non-leakage validator.
+  - `src/bc_xai/data/{inventory,qc,split,tcia_fetch,loader}.py`: Intake integrity, DICOM QC, connected-component splitting, and leak-guarded DataLoader.
+  - `src/bc_xai/labels/{verify,freeze}.py` & `src/bc_xai/preprocess/{transforms,materialize}.py`: Label/mask audit & `REL####` release builder.
+  - `src/bc_xai/models/factory.py`, `src/bc_xai/train/trainer.py`: `MC0001–MC0009` unified factory & two-stage AMP trainer with atomic checkpoint recovery.
+  - `src/bc_xai/xai/engine.py`, `src/bc_xai/eval/{metrics,stats}.py`: `XAIP0001` methods/ROAD/Adebayo/localization, `RF09` + Q1 calibration metrics, and patient-clustered bootstrap/DeLong/McNemar/Holm-Bonferroni inference.

@@ -44,11 +44,7 @@ Before acquiring raw DICOM mammography datasets (such as VinDr-Mammo, INbreast, 
 
 ---
 
-## 4. Phase-2 Model Runtime (`environment/model/` — `STEP-023` Cloud NVIDIA GPU)
-- **Approved Compute Strategy (`UD14` Phase-2):** Private/access-controlled Cloud NVIDIA GPU (e.g., Google Colab Pro / private Kaggle / private cloud VM) running `PyTorch + torchvision + timm` (`DEC0013`).
-- **`UD06` Data Custody Rule:** Keep `REL0001`/`REL0002` (`CC BY` Batch A) strictly on private authenticated cloud storage (never public Kaggle Datasets or public cloud buckets). Never place restricted Batch B cohorts (`VinDr-Mammo`, `INbreast`, `EMBED`) onto unauthorized or public hosts.
-- **Setup & Lock Capture Command (run on the target Cloud NVIDIA GPU host):**
-  ```bash
-  python 13_Automation/setup_and_verify_model_env.py --install --capture-lock --require-cuda
-  ```
-- This command installs [environment/model/requirements.in](../environment/model/requirements.in), runs synthetic-only `(2, 3, 512, 512)` forward/backward + Grad-CAM/LayerCAM hook smoke checks across all `8` approved architectures (`MC0001–MC0008`), verifies Tier-3 checkpoint write/read parity, confirms `environment/data/` stays untouched, and captures exact observed `environment/model/requirements.txt`, `versions.md`, and `verification.md` back to Git.
+## 4. Phase-2 Model, XAI & Statistical Runtime (`environment/model/`)
+- **Status:** `Verified on Kaggle 2x Tesla T4 & Colab Tesla T4 (Pending UD14 Phase-2 Ratification)`
+- **Hardware & Lockfile:** See [`environment/model/requirements.txt`](../environment/model/requirements.txt), [`versions.md`](../environment/model/versions.md), and [`verification.md`](../environment/model/verification.md).
+- **Cloud Setup Rule (`Kaggle / Colab`):** Clone this repository (`git clone https://github.com/Alzubair-Ahamed/Thesis-for-Defense.git`), layer [`environment/model/requirements.txt`](../environment/model/requirements.txt) onto the CUDA `PyTorch` runtime (`pip install -r environment/model/requirements.txt`), mount only private `REL0001`/`REL0002` storage, and keep local Phase-1 [`environment/data/`](../environment/data/requirements.txt) untouched.

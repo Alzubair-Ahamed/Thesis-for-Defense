@@ -1,7 +1,7 @@
 # Research Project Management Dashboard
 
 - **Document:** `01_Project_Management/dashboard.md`
-- **Last Updated:** `2026-11-28` (**`STEP-022` COMPLETED (`DEC0013` / `UD13` Approved: `8`-Model Roster + `ResNet50` Primary Baseline + `PyTorch`)**; `G01–G08 PASS`, Starting **`S10 / STEP-023`**)
+- **Last Updated:** `2026-11-29` (**`STEP-022` (`DEC0013` Approved), `STEP-023` Kaggle/Colab GPU Logs Captured, `STEP-024–025` Code/Plans Merged (`EXP0000_smoke`, `EXP0001`, `EXP0010` ready for `G09`/`G10` registration)**; `G01–G08 PASS`)
 - **Approved Title:** *Explainable Deep Learning-Based Early Breast Cancer Detection Using Mammogram Images* (`RF01`)
 - **Researchers:** Alzubair Ahamed (`232-15-591`) & Md Riyadul Hasan (`232-15-486`)
 - **Supervisors:** Israt Jahan (Supervisor) & Ms Faiza Feroz (Co-Supervisor)
@@ -22,7 +22,7 @@
 | **S07** | `STEP-014–015` | FFDM/ROI paradigm (`UD07`), label/ROI-mask rules (`UD08–09`) & prospective XAI (`XAIP0001`) | `G05` | **COMPLETED (`G05 PASS`, `2026-11-28` — `DEC0007–0009`, `DEC0016–0018`, `T09 v1.0.0` & `XAIP0001` Ratified)** |
 | **S08** | `STEP-016–018` | Pilot & full-dataset label/ROI-mask verification and `LBL####` freeze | `G06` | **COMPLETED (`G06 PASS`, `2026-11-28` — `LBL0001–LBL0005` Frozen `v1.0.0`, `7,437` Audited, `1,121` Verified Masks)** |
 | **S09** | `STEP-019–021` | Preprocessing design, connected-component patient split & `REL####` release | `G07`, `G08` | **COMPLETED (`G07–G08 PASS`, `2026-11-28` — `REL0001` & `REL0002` Frozen `5,709` Scans / `1,121` Masks)** |
-| **S10** | `STEP-022–026` | Transfer learning CNN roster (`UD13`), Phase-2 `environment/model/`, `src/bc_xai/` & smoke/recovery | `G09` | **IN PROGRESS (`STEP-022` Done [`DEC0013` Approved]; `STEP-023` Active — `G09 NOT ASSESSED`)** |
+| **S10** | `STEP-022–026` | Transfer learning CNN roster (`UD13`), Phase-2 `environment/model/`, `src/bc_xai/` & smoke/recovery | `G09` | **IN PROGRESS (`STEP-022` `DEC0013` Approved; `STEP-023–025` Merged; `UD14/15/19` & `G09` Ratification Pending)** |
 | **S11** | `STEP-027–031` | Multi-architecture CNN training, controlled ablations & multi-seed runs | `G10` (per EXP) | `NOT STARTED` (`G10 NOT ASSESSED`) |
 | **S12** | `STEP-032–033` | Validation-only selection/threshold/calibration, `G11` freeze & locked test inference | `G11` | `NOT STARTED` (`G11 NOT ASSESSED`) |
 | **S13** | `STEP-034–036` | Q1 metrics, calibration, DeLong/McNemar stats, quantitative XAI & external validation | `G12` | `NOT STARTED` (`G12 NOT ASSESSED`) |
@@ -62,5 +62,5 @@
 ---
 
 ## 3. Immediate Next Action
-- **Active Step — `S10 / STEP-023` (`G09`):** `STEP-022` closed `2026-11-28` ([DEC0013.md](./decision_log/DEC0013.md), [candidates.csv](../06_Models/candidates.csv), [baseline_plan.md](../06_Models/baseline_plan.md), [target_layer_map.yaml](../04_Labels_XAI_Governance/xai_protocols/target_layer_map.yaml)). `UD14` Phase-2 Cloud NVIDIA GPU target selected; run [`setup_and_verify_model_env.py`](../13_Automation/setup_and_verify_model_env.py) on the Cloud NVIDIA GPU host to capture observed `environment/model/{requirements.txt,versions.md,verification.md}` and finalize `DEC0014` Phase-2 before `STEP-024`.
+- **Active Step — `S10 / STEP-023–026` (`G09`) & `S11` Registration:** Reconciled `origin/main` (`src/bc_xai/`, `EXP0000_smoke`, `EXP0001`, `EXP0010`, Kaggle `environment/model/` logs) with ratified `DEC0013`. Next: ratify `DEC0014` Phase-2, `DEC0015` (`UD15`), `DEC0019` (`UD19–20`), register `EXP0000_smoke`/`EXP0001`/`EXP0010` in CSV registries (`G09`, `G10`), and continue `EXP0002–0018` training on Kaggle.
 - **Optional Batch B Queue (Parallel Non-Blocking):** Continue PhysioNet CITI (`VinDr-Mammo`) & INESC TEC (`INbreast`) DUA requests; unused `23.41 GB` partial `DS0004_CBIS_DDSM` cropped/ROI folder stays untouched outside active modeling scope.

@@ -13,7 +13,9 @@ Every decision log, protocol, code comment, and manuscript draft must distinguis
 - **Always inspect `git status` and `git diff --cached` before committing** to confirm only Tier-1 source code, configurations, non-sensitive CSV registries, aggregate reports, and hash manifests are staged.
 
 ## 3. Git Commit Conventions ([OS §10.1](./BC_XAI_RESEARCH_OPERATING_SYSTEM.md#os-10))
-- **Repo-Local Author Identity:** Commits in this repository use `Alzubair Ahamed <Alzubair-Ahamed@users.noreply.github.com>`.
+- **Repo-Local Author Identities (Co-Contributors):**
+  - **Alzubair Ahamed** (`232-15-591`): `Alzubair-Ahamed <alzubairahamed221@gmail.com>` / `Alzubair Ahamed <Alzubair-Ahamed@users.noreply.github.com>`
+  - **Md Riyadul Hasan (Riyad)** (`232-15-486`): `Riyad <rh39607@gmail.com>`
 - **Semantic Commit Prefixes:** Use `docs(STEP-###):`, `research(STEP-###):`, `data(STEP-###):`, `labels(STEP-###):`, `xai(STEP-###):`, `experiment(STEP-###):`, `evaluation(STEP-###):`, `writing(STEP-###):`, `web(STEP-###):`, or `fix(STEP-###):`.
 - **Step-by-Step Synchronization:** Execute one bounded blueprint step at a time, run its verification checklist, update its session diary note (`01_Project_Management/diary/`), and commit & push to `origin main`.
 
